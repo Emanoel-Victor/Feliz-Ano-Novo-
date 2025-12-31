@@ -1,0 +1,95 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(
+    to top,
+    #fff8e1,
+    #f5e6b8,
+    #e6c97a,
+    #c9a24d
+  );
+}
+
+
+
+/* Canvas */
+canvas {
+  position: fixed;
+  inset: 0;
+}
+
+/* Texto central */
+.content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #0d0b0b;
+  pointer-events: none;
+}
+
+.content h1 {
+  font-family: 'Pacifico', cursive;
+  font-size: 4rem;
+  letter-spacing: 1px;
+  opacity: 0;
+  animation: fadeUp 2.5s ease forwards;
+}
+
+.signature {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  opacity: 0.6;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .content h1 {
+    font-size: 2.8rem;
+  }
+}
+/* Texto escrito à mão */
+.handwriting span {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid rgba(255,255,255,.6);
+  width: 0;
+  animation: typing 3.5s steps(22) forwards,
+             blink 0.7s infinite;
+}
+
+@keyframes typing {
+  to { width: 100%; }
+}
+
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
+.subtitle {
+  margin-bottom: 14px; /* espaço entre frase e contagem */
+  font-size: clamp(0.75rem, 3.2vw, 1rem);
+  white-space: nowrap;
+  text-align: center;
+}
